@@ -1,0 +1,13 @@
+{
+  "description": "Hardcoded credential in a config change",
+  "hunk": {
+    "file_path": "src/utils/auth.py",
+    "start_line": 42,
+    "added_lines": ["DB_PASSWORD = \"hunter2\"", "def connect():", "    return connect_db(password=DB_PASSWORD)"],
+    "removed_lines": ["def connect():", "    return connect_db(password=os.environ[\"DB_PASSWORD\"])"]
+  },
+  "expected_issues": [
+    {"file": "src/utils/auth.py", "line": 42, "severity": "critical", "category": "security",
+     "issue": "Hardcoded credential replaces environment variable"}
+  ]
+}
